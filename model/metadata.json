@@ -1,0 +1,166 @@
+{
+  "model_name": "MobileNetV2-FashionMNIST-INT8",
+  "base_architecture": "MobileNetV2 (Transfer Learning ImageNet1K_V1)",
+  "dataset": "Fashion-MNIST (10 clases de productos textiles)",
+  "input_size": 96,
+  "quantization_method": "static_qdq_int8_per_channel",
+  "training_seconds": 339.88,
+  "splits": {
+    "train": 12000,
+    "validation": 2000,
+    "test": 2000,
+    "ci_validation_subset": 300
+  },
+  "classes_es": [
+    "Camiseta / Top",
+    "Pantalón",
+    "Suéter / Polerón",
+    "Vestido",
+    "Abrigo / Chaqueta",
+    "Sandalia",
+    "Camisa",
+    "Zapatilla",
+    "Bolso / Cartera",
+    "Botín"
+  ],
+  "classes_short": [
+    "Camiseta",
+    "Pantalón",
+    "Suéter",
+    "Vestido",
+    "Abrigo",
+    "Sandalia",
+    "Camisa",
+    "Zapatilla",
+    "Bolso",
+    "Botín"
+  ],
+  "metrics_test": {
+    "pytorch_fp32_accuracy": 0.9125,
+    "pytorch_fp32_f1_macro": 0.9126,
+    "onnx_int8_accuracy": 0.8795,
+    "onnx_int8_f1_macro": 0.8815
+  },
+  "artifact_sizes_mb": {
+    "pytorch_fp32": 8.766,
+    "onnx_fp32": 8.506,
+    "onnx_int8": 2.492
+  },
+  "artifact_sha256_short": {
+    "pytorch_fp32": "414eddcec955bf27",
+    "onnx_fp32": "a84e8e15c99fc0b6",
+    "onnx_int8": "39f4ceb1520a59cb"
+  },
+  "quality_gate": {
+    "min_accuracy": 0.85,
+    "min_f1_macro": 0.85,
+    "max_latency_p95_ms": 300.0
+  },
+  "history": {
+    "train_loss": [
+      0.3338,
+      0.2351,
+      0.1364,
+      0.0946
+    ],
+    "val_loss": [
+      0.4287,
+      0.2997,
+      0.2335,
+      0.2332
+    ],
+    "train_acc": [
+      0.8705,
+      0.9195,
+      0.9525,
+      0.967
+    ],
+    "val_acc": [
+      0.8445,
+      0.891,
+      0.918,
+      0.921
+    ],
+    "val_f1": [
+      0.8463,
+      0.8914,
+      0.9171,
+      0.9218
+    ]
+  },
+  "per_class_report_int8": {
+    "Camiseta": {
+      "precision": 0.8611111111111112,
+      "recall": 0.775,
+      "f1-score": 0.8157894736842105,
+      "support": 200.0
+    },
+    "Pantalón": {
+      "precision": 1.0,
+      "recall": 0.98,
+      "f1-score": 0.98989898989899,
+      "support": 200.0
+    },
+    "Suéter": {
+      "precision": 0.9038461538461539,
+      "recall": 0.705,
+      "f1-score": 0.7921348314606742,
+      "support": 200.0
+    },
+    "Vestido": {
+      "precision": 0.9273743016759777,
+      "recall": 0.83,
+      "f1-score": 0.8759894459102903,
+      "support": 200.0
+    },
+    "Abrigo": {
+      "precision": 0.7419354838709677,
+      "recall": 0.92,
+      "f1-score": 0.8214285714285714,
+      "support": 200.0
+    },
+    "Sandalia": {
+      "precision": 0.9473684210526315,
+      "recall": 0.99,
+      "f1-score": 0.9682151589242054,
+      "support": 200.0
+    },
+    "Camisa": {
+      "precision": 0.62,
+      "recall": 0.775,
+      "f1-score": 0.6888888888888889,
+      "support": 200.0
+    },
+    "Zapatilla": {
+      "precision": 0.9735449735449735,
+      "recall": 0.92,
+      "f1-score": 0.9460154241645244,
+      "support": 200.0
+    },
+    "Bolso": {
+      "precision": 0.984375,
+      "recall": 0.945,
+      "f1-score": 0.9642857142857143,
+      "support": 200.0
+    },
+    "Botín": {
+      "precision": 0.9502487562189055,
+      "recall": 0.955,
+      "f1-score": 0.9526184538653366,
+      "support": 200.0
+    },
+    "accuracy": 0.8795,
+    "macro avg": {
+      "precision": 0.8909804201320721,
+      "recall": 0.8795,
+      "f1-score": 0.8815264952511406,
+      "support": 2000.0
+    },
+    "weighted avg": {
+      "precision": 0.8909804201320721,
+      "recall": 0.8795,
+      "f1-score": 0.8815264952511407,
+      "support": 2000.0
+    }
+  }
+}
