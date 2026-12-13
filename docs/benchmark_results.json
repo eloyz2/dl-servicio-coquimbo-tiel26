@@ -1,0 +1,62 @@
+{
+  "hardware": "CPU (6C/12T, AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD), 15.9 GB RAM total (limitado a 2 hilos CPU), Windows 11",
+  "num_requests": 200,
+  "sla_limit_ms": 300.0,
+  "sla_compliant": true,
+  "models": {
+    "pytorch_fp32": {
+      "mode": "pytorch_fp32",
+      "artifact": "baseline_mobilenetv2.pt",
+      "num_latency_requests": 200,
+      "accuracy": 0.9233,
+      "f1_macro": 0.9245,
+      "size_mb": 8.77,
+      "latency_mean_ms": 8.84,
+      "latency_p50_ms": 8.12,
+      "latency_p95_ms": 10.85,
+      "latency_p99_ms": 11.32,
+      "throughput_rps": 111.86,
+      "ram_rss_mb": 465.7,
+      "cold_start_ms": 3944.2
+    },
+    "onnx_fp32": {
+      "mode": "onnx_fp32",
+      "artifact": "model_fp32.onnx",
+      "num_latency_requests": 200,
+      "accuracy": 0.9233,
+      "f1_macro": 0.9245,
+      "size_mb": 8.51,
+      "latency_mean_ms": 1.1,
+      "latency_p50_ms": 1.06,
+      "latency_p95_ms": 1.29,
+      "latency_p99_ms": 1.57,
+      "throughput_rps": 881.02,
+      "ram_rss_mb": 211.8,
+      "cold_start_ms": 81.6
+    },
+    "onnx_int8": {
+      "mode": "onnx_int8",
+      "artifact": "model_int8.onnx",
+      "num_latency_requests": 200,
+      "accuracy": 0.8867,
+      "f1_macro": 0.8889,
+      "size_mb": 2.49,
+      "latency_mean_ms": 0.94,
+      "latency_p50_ms": 0.92,
+      "latency_p95_ms": 1.04,
+      "latency_p99_ms": 1.12,
+      "throughput_rps": 1035.93,
+      "ram_rss_mb": 206.0,
+      "cold_start_ms": 88.3
+    }
+  },
+  "variations_orig_vs_int8": {
+    "accuracy": "-4.0%",
+    "f1_macro": "-3.9%",
+    "size_mb": "-71.6%",
+    "latency_p50_ms": "-88.7%",
+    "latency_p95_ms": "-90.4%",
+    "throughput_rps": "+826.1%",
+    "ram_rss_mb": "-55.8%"
+  }
+}
