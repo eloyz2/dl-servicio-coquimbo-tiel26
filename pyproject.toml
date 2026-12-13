@@ -1,0 +1,18 @@
+[project]
+name = "dl-servicio-coquimbo"
+version = "1.0.0"
+description = "Servicio de inferencia Deep Learning optimizado con ONNX Runtime INT8 para Comercial NorteVerde SpA"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 115
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["B008", "E402", "E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

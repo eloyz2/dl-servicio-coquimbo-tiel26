@@ -1,0 +1,29 @@
+# Entornos virtuales
+.venv/
+venv/
+ENV/
+
+# Caché de Python y herramientas
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Secretos y variables de entorno (Seguridad - Sección 5.4)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+aws_credentials*
+
+# Datasets crudos descargados automáticamente por torchvision
+data/raw/
+data/FashionMNIST/
+
+# Archivos temporales de sistema
+.DS_Store
+Thumbs.db
+logs/*.log
