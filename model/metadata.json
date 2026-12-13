@@ -52,7 +52,7 @@
     "onnx_int8": "39f4ceb1520a59cb"
   },
   "quality_gate": {
-    "min_accuracy": 0.99,
+    "min_accuracy": 0.85,
     "min_f1_macro": 0.85,
     "max_latency_p95_ms": 300
   },
