@@ -52,9 +52,9 @@
     "onnx_int8": "39f4ceb1520a59cb"
   },
   "quality_gate": {
-    "min_accuracy": 0.85,
+    "min_accuracy": 0.99,
     "min_f1_macro": 0.85,
-    "max_latency_p95_ms": 300.0
+    "max_latency_p95_ms": 300
   },
   "history": {
     "train_loss": [
@@ -93,74 +93,74 @@
       "precision": 0.8611111111111112,
       "recall": 0.775,
       "f1-score": 0.8157894736842105,
-      "support": 200.0
+      "support": 200
     },
     "Pantalón": {
-      "precision": 1.0,
+      "precision": 1,
       "recall": 0.98,
       "f1-score": 0.98989898989899,
-      "support": 200.0
+      "support": 200
     },
     "Suéter": {
       "precision": 0.9038461538461539,
       "recall": 0.705,
       "f1-score": 0.7921348314606742,
-      "support": 200.0
+      "support": 200
     },
     "Vestido": {
       "precision": 0.9273743016759777,
       "recall": 0.83,
       "f1-score": 0.8759894459102903,
-      "support": 200.0
+      "support": 200
     },
     "Abrigo": {
       "precision": 0.7419354838709677,
       "recall": 0.92,
       "f1-score": 0.8214285714285714,
-      "support": 200.0
+      "support": 200
     },
     "Sandalia": {
       "precision": 0.9473684210526315,
       "recall": 0.99,
       "f1-score": 0.9682151589242054,
-      "support": 200.0
+      "support": 200
     },
     "Camisa": {
       "precision": 0.62,
       "recall": 0.775,
       "f1-score": 0.6888888888888889,
-      "support": 200.0
+      "support": 200
     },
     "Zapatilla": {
       "precision": 0.9735449735449735,
       "recall": 0.92,
       "f1-score": 0.9460154241645244,
-      "support": 200.0
+      "support": 200
     },
     "Bolso": {
       "precision": 0.984375,
       "recall": 0.945,
       "f1-score": 0.9642857142857143,
-      "support": 200.0
+      "support": 200
     },
     "Botín": {
       "precision": 0.9502487562189055,
       "recall": 0.955,
       "f1-score": 0.9526184538653366,
-      "support": 200.0
+      "support": 200
     },
     "accuracy": 0.8795,
     "macro avg": {
       "precision": 0.8909804201320721,
       "recall": 0.8795,
       "f1-score": 0.8815264952511406,
-      "support": 2000.0
+      "support": 2000
     },
     "weighted avg": {
       "precision": 0.8909804201320721,
       "recall": 0.8795,
       "f1-score": 0.8815264952511407,
-      "support": 2000.0
+      "support": 2000
     }
   }
 }
