@@ -1,0 +1,62 @@
+name: CI MLOps - Inferencia Deep Learning
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-test-validate-build:
+    name: Lint, Tests API, Calidad Modelo y Docker Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: 2. Configurar Python 3.12 con caché de pip
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: 3. Instalar dependencias de CI y validación
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-ci.txt
+
+      - name: 4. Análisis estático de código (Lint con Ruff)
+        run: |
+          ruff check app scripts tests
+
+      - name: 5. Pruebas unitarias de API y seguridad (/health y /predict)
+        run: |
+          pytest tests/test_api.py -v --tb=short
+
+      - name: 6. Compuerta de calidad del modelo (Umbral de Exactitud, F1 y Latencia SLA)
+        run: |
+          pytest tests/test_model_quality.py -v --tb=short
+
+      - name: 7. Construcción de imagen Docker de producción
+        run: |
+          docker build -t dl-servicio-coquimbo:${{ github.sha }} .
+
+      - name: 8. Prueba de humo en vivo sobre el contenedor Docker construido
+        run: |
+          docker run -d --name smoke-api -p 8000:8000 dl-servicio-coquimbo:${{ github.sha }}
+          for i in {1..15}; do
+            if curl -fsS http://localhost:8000/health; then
+              echo ""
+              echo "Contenedor saludable y respondiendo correctamente."
+              break
+            fi
+            sleep 1
+          done
+          curl -fsS http://localhost:8000/health | grep '"status":"ok"'
+          docker logs smoke-api
+          docker rm -f smoke-api
